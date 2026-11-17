@@ -45,6 +45,19 @@ compiles to (comments trimmed):
 npm install blueprintsjs
 ```
 
+Or from [JSR](https://jsr.io/@shibisty/blueprintsjs) (Deno, Bun, Node):
+
+```sh
+deno add jsr:@shibisty/blueprintsjs
+npx jsr add @shibisty/blueprintsjs   # npm / pnpm / yarn / bun
+```
+
+```ts
+import { createRegistry, buildScript } from '@shibisty/blueprintsjs';
+import { GraphEditor, createText } from '@shibisty/blueprintsjs/editor';
+import { ru } from '@shibisty/blueprintsjs/locales';
+```
+
 Or without a bundler:
 
 ```html
@@ -158,6 +171,7 @@ npm run typecheck
 npm run build       # dist/: ESM, CJS, UMD, .d.ts/.d.cts
 npm run docs:nodes  # docs/nodes*.md from the registry (after build)
 npm run check:pack  # publint + are-the-types-wrong on the packed tarball
+npm run check:jsr   # `jsr publish --dry-run`: JSR package contents and slow types
 npm run e2e         # the demo page in headless Chrome (CHROME=path/to/chrome)
 ```
 

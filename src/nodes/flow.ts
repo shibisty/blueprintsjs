@@ -13,7 +13,7 @@ const block = (code: string) =>
 /** `if (x) {…}` / `fn(function () {…})` without empty bodies. */
 const wrap = (head: string, inner: string, tail = '}') => (inner.trim() ? `${head}\n${block(inner)}\n${tail}` : '');
 
-export const branch = defineNode({
+export const branch: NodeDef = defineNode({
   type: 'flow.branch',
   category: 'flow',
   title: 'Branch',
@@ -36,7 +36,7 @@ export const branch = defineNode({
   },
 });
 
-export const sequence = defineNode({
+export const sequence: NodeDef = defineNode({
   type: 'flow.sequence',
   category: 'flow',
   title: 'Sequence',
@@ -55,7 +55,7 @@ export const sequence = defineNode({
   },
 });
 
-export const delay = defineNode({
+export const delay: NodeDef = defineNode({
   type: 'flow.delay',
   category: 'flow',
   title: 'Delay',
@@ -68,7 +68,7 @@ export const delay = defineNode({
   },
 });
 
-export const debounce = defineNode({
+export const debounce: NodeDef = defineNode({
   type: 'flow.debounce',
   category: 'flow',
   title: 'Debounce',
@@ -82,7 +82,7 @@ export const debounce = defineNode({
   },
 });
 
-export const throttle = defineNode({
+export const throttle: NodeDef = defineNode({
   type: 'flow.throttle',
   category: 'flow',
   title: 'Throttle',
@@ -96,7 +96,7 @@ export const throttle = defineNode({
   },
 });
 
-export const doOnce = defineNode({
+export const doOnce: NodeDef = defineNode({
   type: 'flow.doOnce',
   category: 'flow',
   title: 'Do once',
@@ -113,7 +113,7 @@ export const doOnce = defineNode({
   },
 });
 
-export const forEach = defineNode({
+export const forEach: NodeDef = defineNode({
   type: 'flow.forEach',
   category: 'flow',
   title: 'For each',
@@ -145,7 +145,7 @@ export const forEach = defineNode({
   },
 });
 
-export const switchString = defineNode({
+export const switchString: NodeDef = defineNode({
   type: 'flow.switch',
   category: 'flow',
   title: 'Switch',

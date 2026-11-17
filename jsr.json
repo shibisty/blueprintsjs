@@ -1,0 +1,15 @@
+{
+  "$schema": "https://jsr.io/schema/config-file.v1.json",
+  "name": "@shibisty/blueprintsjs",
+  "version": "0.2.0",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./editor": "./src/editor/index.ts",
+    "./locales": "./src/locales/index.ts"
+  },
+  "publish": {
+    "include": ["src/**/*.ts", "schema/blueprint.schema.json", "README.md", "LICENSE", "CHANGELOG.md"],
+    "exclude": ["src/umd.ts"]
+  }
+}

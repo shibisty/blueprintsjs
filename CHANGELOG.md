@@ -2,6 +2,7 @@
 
 ## 0.2.0 — 2026-11-17
 
+- Published to JSR as `@shibisty/blueprintsjs` (`jsr.json`; TypeScript sources, entry points `.`, `./editor`, `./locales`). Exported node definitions and editor state now carry explicit types (no slow types).
 - Read-only viewer: `GraphEditor` options `readonly`, `movable`, `onNodeClick`, `nodeClass`, `showCode`, `autoLayout`; methods `layout()` and `refresh()`. Nodes and links cannot be changed; pan, zoom, fit, minimap and selection work.
 - Node instances: optional `title`, `lines` and `color`.
 - Display-only node types: `compile` is optional; compiling one yields a warning and no code.

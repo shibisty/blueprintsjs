@@ -91,6 +91,8 @@
     "test:watch": "vitest",
     "docs:nodes": "node scripts/gen-nodes.mjs",
     "check:pack": "publint && attw --pack . --exclude-entrypoints schema.json umd",
+    "check:jsr": "npx --yes jsr publish --dry-run --allow-dirty",
+    "publish:jsr": "npx --yes jsr publish",
     "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run docs:nodes",
     "e2e": "node e2e/demo.mjs"
   },

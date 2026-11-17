@@ -28,7 +28,7 @@ export const ELEMENT_EVENTS = [
 
 export const PAGE_EVENTS = ['load', 'scroll', 'resize', 'hashchange', 'popstate', 'visibilitychange', 'online', 'offline', 'beforeunload'];
 
-const opts = (list: string[]) => list.map((value) => ({ value }));
+const opts = (list: string[]): { value: string }[] => list.map((value) => ({ value }));
 
 function guards(c: CompileContext, ev: string): string[] {
   const out: string[] = [];
@@ -49,7 +49,7 @@ const body = (lines: string[]) =>
     .map((l) => (l.trim() ? '  ' + l : l))
     .join('\n');
 
-export const eventElement = defineNode({
+export const eventElement: NodeDef = defineNode({
   type: 'event.element',
   category: 'events',
   title: 'On element event',
@@ -82,7 +82,7 @@ export const eventElement = defineNode({
   },
 });
 
-export const eventStart = defineNode({
+export const eventStart: NodeDef = defineNode({
   type: 'event.start',
   category: 'events',
   title: 'On start',
@@ -103,7 +103,7 @@ export const eventStart = defineNode({
   },
 });
 
-export const eventPage = defineNode({
+export const eventPage: NodeDef = defineNode({
   type: 'event.page',
   category: 'events',
   title: 'On page event',
@@ -136,7 +136,7 @@ export const eventPage = defineNode({
   },
 });
 
-export const eventTimer = defineNode({
+export const eventTimer: NodeDef = defineNode({
   type: 'event.timer',
   category: 'events',
   title: 'On timer',
@@ -156,7 +156,7 @@ export const eventTimer = defineNode({
   },
 });
 
-export const eventKey = defineNode({
+export const eventKey: NodeDef = defineNode({
   type: 'event.key',
   category: 'events',
   title: 'On key',
@@ -191,7 +191,7 @@ export const eventKey = defineNode({
   },
 });
 
-export const eventCustom = defineNode({
+export const eventCustom: NodeDef = defineNode({
   type: 'event.custom',
   category: 'events',
   title: 'On custom event',

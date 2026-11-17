@@ -18,11 +18,11 @@ function literalNode(type: 'string' | 'number' | 'boolean', title: string, def: 
   });
 }
 
-export const stringNode = literalNode('string', 'Text', '');
-export const numberNode = literalNode('number', 'Number', 0);
-export const booleanNode = literalNode('boolean', 'Boolean', false);
+export const stringNode: NodeDef = literalNode('string', 'Text', '');
+export const numberNode: NodeDef = literalNode('number', 'Number', 0);
+export const booleanNode: NodeDef = literalNode('boolean', 'Boolean', false);
 
-export const getVar = defineNode({
+export const getVar: NodeDef = defineNode({
   type: 'var.get',
   category: 'variables',
   title: 'Get variable',
@@ -35,7 +35,7 @@ export const getVar = defineNode({
   },
 });
 
-export const setVar = defineNode({
+export const setVar: NodeDef = defineNode({
   type: 'var.set',
   category: 'variables',
   title: 'Set variable',
@@ -63,7 +63,7 @@ const MATH_OPS: Record<string, (a: string, b: string) => string> = {
   pow: (a, b) => `Math.pow(${a}, ${b})`,
 };
 
-export const math = defineNode({
+export const math: NodeDef = defineNode({
   type: 'math.op',
   category: 'math',
   title: 'Math',
@@ -85,7 +85,7 @@ export const math = defineNode({
 
 const CMP_OPS = ['==', '!=', '<', '>', '<=', '>='];
 
-export const compare = defineNode({
+export const compare: NodeDef = defineNode({
   type: 'logic.compare',
   category: 'logic',
   title: 'Compare',
@@ -125,10 +125,10 @@ function logicNode(type: 'and' | 'or', title: string): NodeDef {
   });
 }
 
-export const and = logicNode('and', 'AND');
-export const or = logicNode('or', 'OR');
+export const and: NodeDef = logicNode('and', 'AND');
+export const or: NodeDef = logicNode('or', 'OR');
 
-export const not = defineNode({
+export const not: NodeDef = defineNode({
   type: 'logic.not',
   category: 'logic',
   title: 'NOT',
@@ -140,7 +140,7 @@ export const not = defineNode({
   },
 });
 
-export const concat = defineNode({
+export const concat: NodeDef = defineNode({
   type: 'string.concat',
   category: 'data',
   title: 'Join text',
@@ -159,7 +159,7 @@ export const concat = defineNode({
   },
 });
 
-export const toNumber = defineNode({
+export const toNumber: NodeDef = defineNode({
   type: 'convert.number',
   category: 'data',
   title: 'To number',
@@ -171,7 +171,7 @@ export const toNumber = defineNode({
   },
 });
 
-export const toText = defineNode({
+export const toText: NodeDef = defineNode({
   type: 'convert.string',
   category: 'data',
   title: 'To text',
@@ -187,7 +187,7 @@ export const toText = defineNode({
   },
 });
 
-export const storageGet = defineNode({
+export const storageGet: NodeDef = defineNode({
   type: 'storage.get',
   category: 'data',
   title: 'Read from storage',
@@ -199,7 +199,7 @@ export const storageGet = defineNode({
   },
 });
 
-export const storageSet = defineNode({
+export const storageSet: NodeDef = defineNode({
   type: 'storage.set',
   category: 'data',
   title: 'Save to storage',
@@ -214,7 +214,7 @@ export const storageSet = defineNode({
   },
 });
 
-export const param = defineNode({
+export const param: NodeDef = defineNode({
   type: 'component.param',
   category: 'variables',
   title: 'Component parameter',
@@ -227,7 +227,7 @@ export const param = defineNode({
   },
 });
 
-export const log = defineNode({
+export const log: NodeDef = defineNode({
   type: 'debug.log',
   category: 'debug',
   title: 'Print to console',
@@ -264,7 +264,7 @@ function codePins(v: unknown, fallback: CodePin[]): CodePin[] {
   return out;
 }
 
-export const jsCode = defineNode({
+export const jsCode: NodeDef = defineNode({
   type: 'code.js',
   category: 'code',
   title: 'JavaScript',
@@ -309,7 +309,7 @@ export const jsCode = defineNode({
   },
 });
 
-export const jsExpression = defineNode({
+export const jsExpression: NodeDef = defineNode({
   type: 'code.expression',
   category: 'code',
   title: 'Expression',

@@ -3,7 +3,7 @@ import type { CompileContext, NodeDef, PinDef } from '../core/types';
 
 const EXEC_IN: PinDef = { id: 'exec', type: 'exec' };
 const THEN: PinDef = { id: 'then', type: 'exec' };
-const argc = (p: Record<string, unknown>) => Math.min(6, Math.max(0, Math.floor(Number(p.args) || 0)));
+const argc = (p: Record<string, unknown>): number => Math.min(6, Math.max(0, Math.floor(Number(p.args) || 0)));
 const argPins = (n: number): PinDef[] => Array.from({ length: n }, (_, i) => ({ id: `arg${i + 1}`, type: 'any' as const, label: `Argument ${i + 1}` }));
 const args = (c: CompileContext) => `[${Array.from({ length: argc({ args: c.prop('args') }) }, (_, i) => c.in(`arg${i + 1}`)).join(', ')}]`;
 const pathOk = (s: string) => /^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*$/.test(s);
@@ -14,7 +14,7 @@ function path(c: CompileContext, id: string): string {
   return c.lit(p);
 }
 
-export const libCall = defineNode({
+export const libCall: NodeDef = defineNode({
   type: 'lib.call',
   category: 'code',
   title: 'Call function',
@@ -33,7 +33,7 @@ export const libCall = defineNode({
   },
 });
 
-export const libNew = defineNode({
+export const libNew: NodeDef = defineNode({
   type: 'lib.new',
   category: 'code',
   title: 'Create object',
@@ -52,7 +52,7 @@ export const libNew = defineNode({
   },
 });
 
-export const libMethod = defineNode({
+export const libMethod: NodeDef = defineNode({
   type: 'lib.method',
   category: 'code',
   title: 'Call method',
@@ -74,7 +74,7 @@ export const libMethod = defineNode({
   },
 });
 
-export const libGet = defineNode({
+export const libGet: NodeDef = defineNode({
   type: 'lib.get',
   category: 'code',
   title: 'Global value',
@@ -89,7 +89,7 @@ export const libGet = defineNode({
   },
 });
 
-export const dataObject = defineNode({
+export const dataObject: NodeDef = defineNode({
   type: 'data.object',
   category: 'data',
   title: 'Object (JSON)',

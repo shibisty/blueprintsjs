@@ -1,6 +1,8 @@
 /**
  * blueprintsjs/editor — the visual graph editor (DOM + SVG, no framework) and its
  * framework-free editing model `GraphState`.
+ *
+ * @module
  */
 export { GraphEditor, wirePath } from './GraphEditor';
 export type { GraphEditorOptions } from './GraphEditor';

@@ -6,6 +6,8 @@
  *   import { GraphEditor, createText } from 'blueprintsjs/editor';
  *   import { ru } from 'blueprintsjs/locales';
  *   new GraphEditor(host, { blueprint, registry, t: createText(ru) });
+ *
+ * @module
  */
 import ru from './ru';
 import uk from './uk';

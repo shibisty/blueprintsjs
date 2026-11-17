@@ -18,7 +18,7 @@ export interface GraphClip {
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 const HISTORY = 100;
 export const GRID = 8;
-export const snap = (v: number) => Math.round(v / GRID) * GRID;
+export const snap = (v: number): number => Math.round(v / GRID) * GRID;
 
 const sameRef = (a: PinRef, b: PinRef) => a[0] === b[0] && a[1] === b[1];
 
@@ -29,9 +29,9 @@ const sameRef = (a: PinRef, b: PinRef) => a[0] === b[0] && a[1] === b[1];
 export class GraphState {
   bp: Blueprint;
   /** Selected node ids. */
-  readonly selection = new Set<string>();
+  readonly selection: Set<string> = new Set<string>();
   /** Selected comment ids. */
-  readonly selectedComments = new Set<string>();
+  readonly selectedComments: Set<string> = new Set<string>();
   /** A selected wire. */
   selectedLink: Link | null = null;
   /** Bumped on every change of the blueprint. */

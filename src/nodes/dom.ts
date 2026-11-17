@@ -40,7 +40,7 @@ function eachNode(def: {
 
 const CLASS: PinDef = { id: 'className', type: 'string', label: 'Class', default: '', required: true };
 /** `el.classList.<method>(…)` for every class of the "Class" input. */
-const classOp = (c: CompileContext, el: string, method: 'add' | 'remove' | 'toggle') => {
+const classOp = (c: CompileContext, el: string, method: 'add' | 'remove' | 'toggle'): string => {
   if (!c.linked('className')) {
     const list = String(c.prop('className') ?? '').split(/\s+/).filter(Boolean);
     if (list.length <= 1) return list.length ? `${el}.classList.${method}(${c.lit(list[0])});` : '';
@@ -49,7 +49,7 @@ const classOp = (c: CompileContext, el: string, method: 'add' | 'remove' | 'togg
   return `String(${c.in('className')}).split(/\\s+/).filter(Boolean).forEach(function (k) { ${el}.classList.${method}(k); });`;
 };
 
-export const query = defineNode({
+export const query: NodeDef = defineNode({
   type: 'dom.query',
   category: 'dom',
   title: 'Find elements',
@@ -88,7 +88,7 @@ export const query = defineNode({
   },
 });
 
-export const rootNode = defineNode({
+export const rootNode: NodeDef = defineNode({
   type: 'dom.root',
   category: 'dom',
   title: 'Root element',
@@ -100,7 +100,7 @@ export const rootNode = defineNode({
   },
 });
 
-export const addClass = eachNode({
+export const addClass: NodeDef = eachNode({
   type: 'dom.addClass',
   title: 'Add class',
   description: 'Adds class(es) to the elements. Several classes: separate with spaces.',
@@ -109,7 +109,7 @@ export const addClass = eachNode({
   body: (c, el) => classOp(c, el, 'add'),
 });
 
-export const removeClass = eachNode({
+export const removeClass: NodeDef = eachNode({
   type: 'dom.removeClass',
   title: 'Remove class',
   description: 'Removes class(es) from the elements.',
@@ -118,7 +118,7 @@ export const removeClass = eachNode({
   body: (c, el) => classOp(c, el, 'remove'),
 });
 
-export const toggleClass = eachNode({
+export const toggleClass: NodeDef = eachNode({
   type: 'dom.toggleClass',
   title: 'Toggle class',
   description: 'Adds the class if it is missing, removes it otherwise.',
@@ -127,7 +127,7 @@ export const toggleClass = eachNode({
   body: (c, el) => classOp(c, el, 'toggle'),
 });
 
-export const hasClass = defineNode({
+export const hasClass: NodeDef = defineNode({
   type: 'dom.hasClass',
   category: 'dom',
   title: 'Has class',
@@ -139,7 +139,7 @@ export const hasClass = defineNode({
   },
 });
 
-export const matches = defineNode({
+export const matches: NodeDef = defineNode({
   type: 'dom.matches',
   category: 'dom',
   title: 'Matches selector',
@@ -158,7 +158,7 @@ export const matches = defineNode({
   },
 });
 
-export const setAttr = eachNode({
+export const setAttr: NodeDef = eachNode({
   type: 'dom.setAttribute',
   title: 'Set attribute',
   description: 'Sets an attribute (aria-expanded, data-state…).',
@@ -170,7 +170,7 @@ export const setAttr = eachNode({
   body: (c, el) => `${el}.setAttribute(${c.in('name')}, ${c.in('value')});`,
 });
 
-export const removeAttr = eachNode({
+export const removeAttr: NodeDef = eachNode({
   type: 'dom.removeAttribute',
   title: 'Remove attribute',
   description: 'Removes an attribute.',
@@ -179,7 +179,7 @@ export const removeAttr = eachNode({
   body: (c, el) => `${el}.removeAttribute(${c.in('name')});`,
 });
 
-export const getAttr = defineNode({
+export const getAttr: NodeDef = defineNode({
   type: 'dom.getAttribute',
   category: 'dom',
   title: 'Get attribute',
@@ -194,7 +194,7 @@ export const getAttr = defineNode({
   },
 });
 
-export const setStyle = eachNode({
+export const setStyle: NodeDef = eachNode({
   type: 'dom.setStyle',
   title: 'Set style',
   description: 'Sets an inline CSS property (empty value removes it).',
@@ -206,7 +206,7 @@ export const setStyle = eachNode({
   body: (c, el) => `${el}.style.setProperty(${c.in('property')}, ${c.in('value')});`,
 });
 
-export const setText = eachNode({
+export const setText: NodeDef = eachNode({
   type: 'dom.setText',
   title: 'Set text',
   description: 'Replaces the text of the elements (safe: no HTML is parsed).',
@@ -215,7 +215,7 @@ export const setText = eachNode({
   body: (c, el) => `${el}.textContent = ${c.in('text')};`,
 });
 
-export const getText = defineNode({
+export const getText: NodeDef = defineNode({
   type: 'dom.getText',
   category: 'dom',
   title: 'Get text',
@@ -227,7 +227,7 @@ export const getText = defineNode({
   },
 });
 
-export const setHtml = eachNode({
+export const setHtml: NodeDef = eachNode({
   type: 'dom.setHtml',
   title: 'Set HTML (unsafe)',
   description: 'Replaces the inner HTML. Never pass user input here: it can run scripts (XSS). Prefer "Set text".',
@@ -236,7 +236,7 @@ export const setHtml = eachNode({
   body: (c, el) => `${el}.innerHTML = ${c.in('html')};`,
 });
 
-export const getValue = defineNode({
+export const getValue: NodeDef = defineNode({
   type: 'dom.getValue',
   category: 'dom',
   title: 'Get value',
@@ -252,7 +252,7 @@ export const getValue = defineNode({
   },
 });
 
-export const setValue = eachNode({
+export const setValue: NodeDef = eachNode({
   type: 'dom.setValue',
   title: 'Set value',
   description: 'Sets the value of form fields (checkbox: checks when the value is truthy).',
@@ -262,7 +262,7 @@ export const setValue = eachNode({
     `var v = ${c.in('value')}; if (${el}.type === 'checkbox' || ${el}.type === 'radio') ${el}.checked = !!v; else ${el}.value = v == null ? '' : v;`,
 });
 
-export const show = eachNode({
+export const show: NodeDef = eachNode({
   type: 'dom.show',
   title: 'Show',
   description: 'Makes hidden elements visible (removes display: none / hidden).',
@@ -270,7 +270,7 @@ export const show = eachNode({
   body: (c, el) => `${c.h('show')}(${el});`,
 });
 
-export const hide = eachNode({
+export const hide: NodeDef = eachNode({
   type: 'dom.hide',
   title: 'Hide',
   description: 'Hides the elements (display: none).',
@@ -278,7 +278,7 @@ export const hide = eachNode({
   body: (c, el) => `${c.h('hide')}(${el});`,
 });
 
-export const toggleVisible = eachNode({
+export const toggleVisible: NodeDef = eachNode({
   type: 'dom.toggleVisible',
   title: 'Show / hide',
   description: 'Shows hidden elements and hides visible ones.',
@@ -286,7 +286,7 @@ export const toggleVisible = eachNode({
   body: (c, el) => `if (${c.h('visible')}(${el})) ${c.h('hide')}(${el}); else ${c.h('show')}(${el});`,
 });
 
-export const isVisible = defineNode({
+export const isVisible: NodeDef = defineNode({
   type: 'dom.isVisible',
   category: 'dom',
   title: 'Is visible',
@@ -298,7 +298,7 @@ export const isVisible = defineNode({
   },
 });
 
-export const focus = eachNode({
+export const focus: NodeDef = eachNode({
   type: 'dom.focus',
   title: 'Focus',
   description: 'Moves keyboard focus to the element.',
@@ -306,7 +306,7 @@ export const focus = eachNode({
   body: (_c, el) => `if (${el}.focus) { ${el}.focus(); }`,
 });
 
-export const scrollTo = eachNode({
+export const scrollTo: NodeDef = eachNode({
   type: 'dom.scrollIntoView',
   title: 'Scroll to',
   description: 'Scrolls the page to the element.',
@@ -315,7 +315,7 @@ export const scrollTo = eachNode({
   body: (c, el) => `${el}.scrollIntoView({ behavior: ${c.in('smooth')} ? 'smooth' : 'auto', block: 'start' });`,
 });
 
-export const dispatch = defineNode({
+export const dispatch: NodeDef = defineNode({
   type: 'dom.dispatch',
   category: 'dom',
   title: 'Send event',
@@ -340,7 +340,7 @@ export const dispatch = defineNode({
   },
 });
 
-export const preventDefault = defineNode({
+export const preventDefault: NodeDef = defineNode({
   type: 'event.preventDefault',
   category: 'dom',
   title: 'Prevent default',
@@ -352,7 +352,7 @@ export const preventDefault = defineNode({
   },
 });
 
-export const eventTarget = defineNode({
+export const eventTarget: NodeDef = defineNode({
   type: 'event.target',
   category: 'dom',
   title: 'Event target',

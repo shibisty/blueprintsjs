@@ -193,4 +193,9 @@ describe('package boundary', () => {
     const { VERSION } = await import('../src');
     expect(VERSION).toBe(JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf8')).version);
   });
+
+  it('jsr.json version matches package.json', () => {
+    const read = (f: string) => JSON.parse(readFileSync(join(__dirname, '..', f), 'utf8')).version;
+    expect(read('jsr.json')).toBe(read('package.json'));
+  });
 });

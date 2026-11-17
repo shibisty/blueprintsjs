@@ -26,7 +26,7 @@ export const CATEGORY_COLORS: Record<string, string> = {
   debug: '#4a4a4a',
 };
 
-export const EDITOR_CSS = `
+export const EDITOR_CSS: string = `
 .bpe{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:#1b1c1f;color:#d7d9dd;font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;text-align:start}
 .bpe.bpe--embedded{position:absolute;z-index:auto}
 .bpe.is-readonly .bpe-canvas{cursor:grab}.bpe.is-readonly .bpe-canvas.is-panning{cursor:grabbing}
