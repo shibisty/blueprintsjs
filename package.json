@@ -1,0 +1,109 @@
+{
+  "name": "blueprintsjs",
+  "version": "0.2.0",
+  "description": "Visual scripting for the web: UE5/n8n-style node graphs (blueprints) compiled to plain, dependency-free JavaScript, with an embeddable graph editor.",
+  "keywords": [
+    "blueprints",
+    "visual-scripting",
+    "node-editor",
+    "node-graph",
+    "flow-based-programming",
+    "low-code",
+    "no-code",
+    "compiler",
+    "graph-editor"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/blueprintsjs.umd.cjs",
+  "jsdelivr": "./dist/blueprintsjs.umd.cjs",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./editor": {
+      "import": {
+        "types": "./dist/editor/index.d.ts",
+        "default": "./dist/editor.js"
+      },
+      "require": {
+        "types": "./dist/editor/index.d.cts",
+        "default": "./dist/editor.cjs"
+      }
+    },
+    "./locales": {
+      "import": {
+        "types": "./dist/locales/index.d.ts",
+        "default": "./dist/locales.js"
+      },
+      "require": {
+        "types": "./dist/locales/index.d.cts",
+        "default": "./dist/locales.cjs"
+      }
+    },
+    "./umd": {
+      "types": "./dist/umd.d.cts",
+      "default": "./dist/blueprintsjs.umd.cjs"
+    },
+    "./schema.json": "./schema/blueprint.schema.json",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "editor": [
+        "./dist/editor/index.d.ts"
+      ],
+      "locales": [
+        "./dist/locales/index.d.ts"
+      ],
+      "umd": [
+        "./dist/umd.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "schema",
+    "docs/*.md",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "vite build --mode es && vite build --mode cjs && vite build --mode umd && tsc -p tsconfig.build.json && node scripts/cts.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "docs:nodes": "node scripts/gen-nodes.mjs",
+    "check:pack": "publint && attw --pack . --exclude-entrypoints schema.json umd",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run docs:nodes",
+    "e2e": "node e2e/demo.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@types/node": "^22.20.5",
+    "acorn": "^8.19.0",
+    "ajv": "^8.20.0",
+    "jsdom": "^25.0.1",
+    "playwright-core": "1.63",
+    "publint": "^0.3.12",
+    "typescript": "5.9",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}

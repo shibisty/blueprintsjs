@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>blueprintsjs — popup demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #222; }
+      .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+      .bar button, .bar select { font: inherit; padding: 6px 12px; }
+      #status { color: #666; }
+      #popup { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .45); align-items: center; justify-content: center; }
+      #popup.is-open { display: flex; }
+      #popup .box { background: #fff; padding: 24px 28px; border-radius: 10px; min-width: 260px; }
+      #panel { position: relative; height: 480px; border: 1px solid #ccc; margin-top: 16px; display: none; }
+      #panel.on { display: block; }
+      pre { background: #f6f7f9; padding: 12px; overflow: auto; max-height: 360px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>blueprintsjs demo</h1>
+    <div class="bar">
+      <button id="edit">Edit blueprint</button>
+      <button id="edit-panel">Edit in a panel</button>
+      <button id="run">Run</button>
+      <label>Editor language
+        <select id="lang"><option value="">English</option><option value="ru">Русский</option><option value="uk">Українська</option></select>
+      </label>
+      <span id="status"></span>
+    </div>
+
+    <p>The page below is controlled by the blueprint. Press <b>Run</b>, then try the button.</p>
+    <button class="js-popup-open">Open the popup</button>
+    <div id="popup"><div class="box"><p>Hello from a blueprint!</p><button class="js-popup-close">Close</button></div></div>
+
+    <div id="panel"></div>
+    <h3>Generated JavaScript</h3>
+    <pre id="code"></pre>
+
+    <script src="../dist/blueprintsjs.umd.cjs"></script>
+    <script>
+      const { createRegistry, createBlueprint, normalizeBlueprint, buildScript, GraphEditor, createText, locales } = window.Blueprints;
+
+      const registry = createRegistry();
+      const KEY = 'blueprintsjs-demo';
+      let bp;
+      try { bp = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { bp = null; }
+      bp = bp ? normalizeBlueprint(bp) : createBlueprint({
+        name: 'Popup',
+        kind: 'global',
+        nodes: [
+          { id: 'open', type: 'event.element', pos: [40, 40], props: { selector: '.js-popup-open', event: 'click' } },
+          { id: 'show', type: 'dom.addClass', pos: [360, 40], props: { target: '#popup', className: 'is-open' } },
+          { id: 'close', type: 'event.element', pos: [40, 240], props: { selector: '.js-popup-close', event: 'click' } },
+          { id: 'hide', type: 'dom.removeClass', pos: [360, 240], props: { target: '#popup', className: 'is-open' } },
+        ],
+        links: [
+          { from: ['open', 'then'], to: ['show', 'exec'] },
+          { from: ['close', 'then'], to: ['hide', 'exec'] },
+        ],
+      });
+
+      const $ = (id) => document.getElementById(id);
+      let dispose = null;
+
+      function save(next) {
+        bp = next;
+        try { localStorage.setItem(KEY, JSON.stringify(bp)); } catch (e) {}
+        render();
+        if (dispose) { stop(); run(); } // live reload
+      }
+      function render() {
+        const res = buildScript([bp], registry);
+        $('code').textContent = res.code;
+        const errors = res.diagnostics.filter((d) => d.severity === 'error').length;
+        $('status').textContent = (dispose ? 'Running. ' : 'Stopped. ') + (errors ? errors + ' error(s)' : 'No errors');
+      }
+      function run() {
+        const start = (0, eval)(buildScript([bp], registry, { target: 'preview' }).code);
+        dispose = start(document);
+        $('run').textContent = 'Stop';
+        render();
+      }
+      function stop() {
+        if (dispose) dispose();
+        dispose = null;
+        $('popup').classList.remove('is-open');
+        $('run').textContent = 'Run';
+        render();
+      }
+      function edit(parent) {
+        const lang = $('lang').value;
+        if (parent) parent.classList.add('on');
+        new GraphEditor({
+          blueprint: bp,
+          registry,
+          t: createText(locales[lang]),
+          embedded: !!parent,
+          onChange: save,
+          onClose: (b) => { save(b); if (parent) parent.classList.remove('on'); },
+        }).mount(parent || document.body);
+      }
+
+      $('run').onclick = () => (dispose ? stop() : run());
+      $('edit').onclick = () => edit();
+      $('edit-panel').onclick = () => edit($('panel'));
+      render();
+    </script>
+  </body>
+</html>
