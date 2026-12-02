@@ -10,6 +10,7 @@ export { GraphState, GRID, snap } from './state';
 export type { GraphClip, ChangeKind } from './state';
 export { highlight, tokenize } from './highlight';
 export type { TokenKind } from './highlight';
-export { injectEditorCss, EDITOR_CSS, EDITOR_STYLE_ID, PIN_COLORS, CATEGORY_COLORS } from './styles';
+export { injectEditorCss, EDITOR_CSS, EDITOR_STYLE_ID, PIN_COLORS, CATEGORY_COLORS, THEME_TOKENS } from './styles';
+export type { EditorTheme } from './styles';
 export { defaultText, diagnosticText, createText } from './dom';
 export type { Text } from './dom';

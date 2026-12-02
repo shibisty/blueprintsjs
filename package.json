@@ -1,6 +1,6 @@
 {
   "name": "blueprintsjs",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Visual scripting for the web: UE5/n8n-style node graphs (blueprints) compiled to plain, dependency-free JavaScript, with an embeddable graph editor.",
   "keywords": [
     "blueprints",

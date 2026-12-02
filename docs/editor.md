@@ -31,6 +31,7 @@ const editor = new GraphEditor({
 | `clipboardKey` | `string \| false` | `localStorage` key for copy/paste between blueprints (default `'bp-clipboard'`); `false` keeps it in memory. |
 | `injectCss` | `boolean` | Add the editor stylesheet to the document (default `true`). |
 | `dir` | `'ltr' \| 'rtl'` | Text direction. |
+| `theme` | `'dark' \| 'light' \| 'auto'` | Colour theme (default `'dark'`); `'auto'` follows `prefers-color-scheme`. Sets `data-theme` on `root`. |
 | `embedded` | `boolean` | Fill the parent element instead of the window (class `bpe--embedded`). Mount into a positioned element. |
 | `readonly` | `boolean` | Read-only viewer (class `is-readonly`): nodes and links cannot be changed — no palette, details, wiring, deleting, literal editing, undo or search. Pan, zoom, fit, minimap and selection work; left-drag on the empty canvas pans. |
 | `movable` | `boolean` | Read-only mode: nodes can still be dragged for reading (not reported through `onChange`). |
@@ -53,6 +54,7 @@ const editor = new GraphEditor({
 | `addNodeAtCenter(type)` | Add a node; returns its id. |
 | `layout(options?)` | Automatic layered layout by the rendered node sizes (no undo step). |
 | `refresh()` | Re-render nodes and wires (after `nodeClass` results changed). |
+| `theme`, `setTheme(theme)` | Current colour theme; switch it without rebuilding the editor. |
 | `readonly` | `true` in the read-only viewer mode. |
 | `copy()`, `paste()`, `commentSelection()` | Same as the shortcuts. |
 
@@ -105,9 +107,11 @@ For a new language, copy `src/locales/ru.ts` (≈ 290 keys) and translate the va
 
 ## Styling
 
-By default the editor is a fixed, full-window overlay (`.bpe`, `z-index: 10000`); with `embedded: true` it fills its parent instead. It has its own dark theme, so it looks the same in any host. Hooks:
+By default the editor is a fixed, full-window overlay (`.bpe`, `z-index: 10000`); with `embedded: true` it fills its parent instead. It has its own colour themes — `dark` (default), `light` and `auto` (follows the system) — so it looks the same in any host. Hooks:
 
-- `--bpe-accent` CSS variable — accent colour (buttons, focus).
+- `theme` option / `setTheme()` — pick the theme (`data-theme` attribute on `.bpe`).
+- `--bpe-<token>` CSS variables — every colour of the stylesheet is a token (`--bpe-bg`, `--bpe-panel`, `--bpe-text`, `--bpe-control`, `--bpe-node-bg`, `--bpe-selected`, `--bpe-t-keyword`, …; the full list with both themes' values is the exported `THEME_TOKENS`). Override them on `.bpe` with a more specific selector, e.g. `#app .bpe[data-theme=light] { --bpe-bg: #fff }`.
+- `--bpe-accent` CSS variable — accent colour (buttons, focus); it is not part of a theme, so it can be set on any ancestor.
 - `PIN_COLORS`, `CATEGORY_COLORS` — exported objects; change them before creating the editor.
 - `injectCss: false` + your own copy of `EDITOR_CSS` — full control. `injectEditorCss(doc?)` adds the default stylesheet (`<style id="bpe-style">`) once.
 - A node's `color` sets its header colour.

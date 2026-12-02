@@ -7,6 +7,7 @@ import { defaultText, h, svg, type Text } from './dom';
 import { highlight } from './highlight';
 import { GraphState, snap, type GraphClip } from './state';
 import { CATEGORY_COLORS, PIN_COLORS, injectEditorCss } from './styles';
+import type { EditorTheme } from './styles';
 
 export interface GraphEditorOptions {
   blueprint: Blueprint;
@@ -31,6 +32,8 @@ export interface GraphEditorOptions {
   injectCss?: boolean;
   /** Text direction. */
   dir?: 'ltr' | 'rtl';
+  /** Colour theme (default `dark`); `auto` follows the system setting. Change it later with `setTheme()`. */
+  theme?: EditorTheme;
   /**
    * Fill the parent element instead of the whole window (adds the `bpe--embedded` class:
    * `position: absolute`). The parent must be positioned (`position: relative` or similar).
@@ -206,6 +209,7 @@ export class GraphEditor {
       {
         class: `bpe${opts.embedded ? ' bpe--embedded' : ''}${this.readonly ? ' is-readonly' : ''}`,
         dir: opts.dir || 'ltr',
+        'data-theme': opts.theme || 'dark',
         role: this.readonly ? 'region' : 'dialog',
         'aria-label': this.readonly ? opts.blueprint.name : t('ui.editor', 'Blueprint editor'),
       },
@@ -311,6 +315,16 @@ export class GraphEditor {
   }
 
   /** Re-render nodes and wires (e.g. after `nodeClass` results changed). */
+  /** Current colour theme. */
+  get theme(): EditorTheme {
+    return (this.root.getAttribute('data-theme') as EditorTheme | null) || 'dark';
+  }
+
+  /** Switches the colour theme without rebuilding the editor. */
+  setTheme(theme: EditorTheme): void {
+    this.root.setAttribute('data-theme', theme);
+  }
+
   refresh(): void {
     this.renderAll();
   }

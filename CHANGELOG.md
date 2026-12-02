@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — unreleased
+
+- Editor colour themes: `GraphEditor` option `theme: 'dark' | 'light' | 'auto'` (default `dark`, `auto` follows `prefers-color-scheme`), `editor.theme` and `editor.setTheme()`.
+- Every colour of `EDITOR_CSS` is now a `--bpe-<token>` CSS variable; `THEME_TOKENS` exports both themes' values. The dark theme looks as before.
+
 ## 0.2.0 — 2026-11-17
 
 - Published to JSR as `@shibisty/blueprintsjs` (`jsr.json`; TypeScript sources, entry points `.`, `./editor`, `./locales`). Exported node definitions and editor state now carry explicit types (no slow types).
